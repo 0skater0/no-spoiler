@@ -216,6 +216,19 @@ Fill in the template. `npm test` and `npm run lint` must pass, user-visible
 changes go into `CHANGELOG.md` under `## [Unreleased]`, and selector changes
 come with an updated fixture.
 
+## AI-assisted contributions
+
+You can use AI for code, issues and pull requests. Say so, and check the
+result before you send it.
+
+- Mention it in the issue or the pull request description. It doesn't count
+  against you, it tells me where to look more closely.
+- Read what the AI wrote, run `npm test` and `npm run lint`, and try the
+  change in Firefox and Chrome. You should be able to explain every change if
+  I ask.
+
+Issues and pull requests that look unreviewed will be closed.
+
 ## Release process
 
 1. Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version`).
