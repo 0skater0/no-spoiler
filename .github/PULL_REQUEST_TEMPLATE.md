@@ -16,6 +16,7 @@
 - [ ] Selector changes come with an updated fixture in `test/fixtures/`
 - [ ] `CHANGELOG.md` updated under `## [Unreleased]`
 - [ ] No new permissions, network requests or runtime dependencies (or explained below)
+- [ ] If AI did a meaningful part of the work, I said so above and reviewed the result.
 
 ## Breaking changes
 

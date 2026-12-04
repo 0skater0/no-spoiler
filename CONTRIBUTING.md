@@ -1,12 +1,21 @@
-# Contributing
+# Contributing to No Spoilers
 
-How to set the project up locally, how it is built, and what to watch out
-for when you send a pull request.
+Thanks for considering a contribution. This document covers how to set the project up, how it is built, what the code is expected to look like and how to get a change merged.
+
+## Code of Conduct
+
+Everyone taking part in this project is expected to follow the [Code of Conduct](https://github.com/0skater0/.github/blob/main/CODE_OF_CONDUCT.md).
+
+## Ways to contribute
+
+- **Bug reports and ideas:** open an [issue](https://github.com/0skater0/no-spoiler/issues). When a site changed its layout and something is no longer hidden, the page URL and the option name help most.
+- **New sites and options:** see [Adding a platform](#adding-a-platform). For anything larger than a small fix, open an issue first so we can agree on the approach.
+- **Selector fixes:** see [Finding selectors on a live site](#finding-selectors-on-a-live-site).
+- **Code changes:** see below.
 
 ## Development setup
 
-You need Node.js 22 or 24 (LTS), npm, Git, and Firefox and/or Chrome for
-testing.
+You need Node.js as required by the `engines` field in `package.json` (22.22.2 or newer 22.x, 24.15.0 or newer 24.x, or 26 and up; CI uses 24), npm, Git, and Firefox and/or Chrome for testing.
 
 ```bash
 npm ci
@@ -21,7 +30,7 @@ After a change, run `npm run build` and reload the extension
 (`about:debugging` → *Reload* in Firefox, the reload icon on
 `chrome://extensions` in Chrome).
 
-## Dependencies
+### Dependencies
 
 - Development dependencies only. The extension itself has no runtime
   dependencies and loads no remote code; ask in an issue before proposing one.
@@ -68,28 +77,16 @@ src/
   popup/           toolbar popup
   options/         "All settings" page
   ui/              settings UI shared by popup and options page
+  icons/           extension icons
 scripts/
   build.mjs        builds dist/<browser> and the manifests
   manifest.base.json
+  package.mjs      zips the builds
+  dom-snapshot.js  console helper for finding selectors
+  lib/, store/     build helpers and store listing tooling
 test/              unit tests and DOM fixtures
+docs/              store listing notes
 ```
-
-There is no bundler: what ships is the source. All scripts are classic
-scripts that share the `globalThis.NoSpoiler` namespace, because MV3 content
-scripts cannot be ES modules. The build copies `src/`, generates the
-manifest per browser and `core/platforms.generated.js` from the
-`platform.json` files.
-
-Browser differences are handled in `scripts/build.mjs`:
-
-| | Firefox | Chrome |
-|---|---|---|
-| Background | `background.scripts` (event page) | `background.service_worker` |
-| `browser_specific_settings` | Gecko ID, minimum version, data collection | removed |
-| Shortcut | `Ctrl+Alt+U` | `Alt+Shift+U` |
-
-At runtime `NoSpoiler.api` is `browser` in Firefox and `chrome` in Chrome;
-both return Promises in MV3, so no polyfill is needed.
 
 ### How hiding works
 
@@ -107,7 +104,7 @@ the option or the protection is switched off.
 
 The extension makes no network requests.
 
-## Adding a platform
+### Adding a platform
 
 1. Create `src/platforms/<id>/platform.json`:
 
@@ -177,7 +174,7 @@ The extension makes no network requests.
 6. `npm test && npm run lint`. Popup, options page, manifest and permissions
    pick up the new platform automatically.
 
-## Finding selectors on a live site
+### Finding selectors on a live site
 
 Sites change their markup. To see what the extension can target, open the
 page, the browser console (F12) and run `scripts/dom-snapshot.js` there (copy
@@ -191,9 +188,19 @@ Prefer, in this order: `data-a-target` / `data-test-selector` and similar
 test attributes, `aria-*` and `role`, `href` patterns, tag names. Generated
 class names (`ScCoreButton-sc-…`) change with every deploy.
 
-## Coding conventions
+## Code style
 
-- Comments and user-facing text are English. Explain why, not what.
+There is no formatter or style linter configured (`npm run lint` is
+`web-ext lint` on the built extension). Match the surrounding code:
+
+- Plain JavaScript (ES modules only in `scripts/` and `test/`), 2-space
+  indentation, double quotes, semicolons.
+- Content and background scripts are classic scripts: `"use strict"`, wrapped
+  in an IIFE, sharing the `globalThis.NoSpoiler` namespace.
+- `camelCase` for variables, functions and option keys, `UPPER_SNAKE_CASE`
+  for frozen constants, lowercase file and folder names with hyphens.
+- Start a file with a short comment on what it does. Comments and user-facing
+  text are English. Explain why, not what.
 - CSS first. JavaScript only where CSS cannot decide, and every change made
   by JavaScript is undone when the option or the protection is switched off.
 - One throttled `MutationObserver` per page (the core's), no timers that
@@ -203,33 +210,47 @@ class names (`ScCoreButton-sc-…`) change with every deploy.
   safety timeout ends it.
 - No network requests, no remote code, no new permissions without discussion.
 
-## Commit messages
+## Commit conventions
 
-- Short title, 70 characters or fewer, imperative mood, no trailing period.
+- Short title, around 70 characters, imperative mood, no trailing period.
 - Body explains why, not what. The diff already says what.
 - No `Co-Authored-By` trailers, no emoji in titles.
 - Reference the issue in the title when applicable: `Fix #42 ...`.
+- Don't bump the version in a contribution. Releases are cut by the maintainer.
+
+## Testing
+
+`npm test` runs the unit tests with vitest and jsdom: the core, the settings
+migration, every platform module against the DOM fixtures in
+`test/fixtures/`, the build output, the changelog and the README option table.
+`npm run lint` checks the built Firefox extension with `web-ext lint`. Both
+run in CI.
+
+The fixtures only prove that the selectors match the fixture markup. Whether
+they still match the live sites has to be checked in a browser, see
+[TESTING.md](TESTING.md) for the manual checklist. Run the parts that touch
+your change in Firefox and Chrome.
 
 ## Pull requests
 
-Fill in the template. `npm test` and `npm run lint` must pass, user-visible
-changes go into `CHANGELOG.md` under `## [Unreleased]`, and selector changes
-come with an updated fixture.
+1. Fork the repo and create a branch from `main`.
+2. Make your change. `npm test` and `npm run lint` must pass.
+3. Add user-visible changes to `CHANGELOG.md` under `## [Unreleased]`. Selector changes come with an updated fixture.
+4. Open the PR and fill in the template. Describe *what* changed and *why*, and reference any related issue.
+5. Keep PRs small and focused, they are easier to review than large ones.
 
 ## AI-assisted contributions
 
-You can use AI for code, issues and pull requests. Say so, and check the
-result before you send it.
+AI tools are welcome here. Use whatever helps you write better code, issues or pull requests. Two things matter:
 
-- Mention it in the issue or the pull request description. It doesn't count
-  against you, it tells me where to look more closely.
-- Read what the AI wrote, run `npm test` and `npm run lint`, and try the
-  change in Firefox and Chrome. You should be able to explain every change if
-  I ask.
+- **You stay responsible.** Only submit what you understand and can explain in your own words. Review and test AI output before you send it.
+- **Say when AI did a meaningful part of the work.** A short note in the pull request description is enough, for example which tool you used and for what. It doesn't count against you.
 
-Issues and pull requests that look unreviewed will be closed.
+Write issues, pull request descriptions and replies to review comments yourself. Using AI to fix grammar or translate is fine. Pull requests that look like unreviewed AI output will be closed.
 
 ## Release process
+
+For maintainers.
 
 1. Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version`).
 2. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new heading
@@ -241,3 +262,11 @@ Issues and pull requests that look unreviewed will be closed.
    addons.mozilla.org and the Chrome Web Store.
 5. Without the secrets, upload the zips by hand. Both are described in
    [docs/STORE.md](docs/STORE.md).
+
+## Security
+
+Please don't report security problems in a public issue. Follow [SECURITY.md](SECURITY.md).
+
+## License
+
+By contributing you agree that your work will be released under the [MIT License](LICENSE).
