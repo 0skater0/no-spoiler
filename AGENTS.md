@@ -40,4 +40,4 @@ npm run package   # build plus zips, also run by CI
 
 ## Before opening a PR
 
-`npm test` and `npm run lint` pass. Selectors only prove themselves on the live site, so say in the PR what you checked in a browser (see [TESTING.md](TESTING.md)). Branch from `main`, keep the PR small, fill in the template. The description names the AI tool and what it did, see [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions). Write the description and review replies yourself.
+`npm test` and `npm run lint` pass. Selectors only prove themselves on the live site, so say in the PR what you checked in a browser (see [TESTING.md](TESTING.md)). Branch from `master`, keep the PR small, fill in the template. The description names the AI tool and what it did, see [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions). Write the description and review replies yourself.

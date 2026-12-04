@@ -46,7 +46,7 @@ Listing: <https://chromewebstore.google.com/detail/hmklilohlfdjlhpmdlidpfklabdop
    [Graphics](#graphics).
 5. *Privacy practices*: single purpose and permission justifications below;
    data usage: no data collected; privacy policy URL:
-   `https://github.com/0skater0/no-spoiler/blob/main/PRIVACY.md`.
+   `https://github.com/0skater0/no-spoiler/blob/master/PRIVACY.md`.
 6. Submit for review.
 
 ## Automatic submission from the release workflow
@@ -307,7 +307,7 @@ changed). The release always has `docs/store/*.png` attached.
   failure leaves a warning in the run and a note in the run summary; the
   release goes on.
   To repair, run the workflow *Sync AMO screenshots* (*Actions* tab, *Run
-  workflow*, choose the release tag, or `main` while its screenshots are
+  workflow*, choose the release tag, or `master` while its screenshots are
   those of the release): it replaces all previews on the listing with the
   ones of that ref, *dry-run* only prints the plan. If only captions are
   wrong, *captions-only* keeps the images: it pairs the previews in listing

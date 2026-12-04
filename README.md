@@ -3,7 +3,7 @@
 [![Latest release](https://img.shields.io/github/v/release/0skater0/no-spoiler)](https://github.com/0skater0/no-spoiler/releases/latest)
 [![Firefox users](https://img.shields.io/amo/users/no-spoilers-youtube?label=Firefox%20users)](https://addons.mozilla.org/firefox/addon/no-spoilers-youtube/)
 [![Chrome users](https://img.shields.io/chrome-web-store/users/hmklilohlfdjlhpmdlidpfklabdopahk?label=Chrome%20users)](https://chromewebstore.google.com/detail/hmklilohlfdjlhpmdlidpfklabdopahk)
-[![License](https://img.shields.io/github/license/0skater0/no-spoiler)](https://github.com/0skater0/no-spoiler/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/0skater0/no-spoiler)](https://github.com/0skater0/no-spoiler/blob/master/LICENSE)
 [![Open issues](https://img.shields.io/github/issues/0skater0/no-spoiler)](https://github.com/0skater0/no-spoiler/issues)
 [![Last commit](https://img.shields.io/github/last-commit/0skater0/no-spoiler)](https://github.com/0skater0/no-spoiler/commits/main)
 

@@ -4,7 +4,7 @@ Thanks for considering a contribution. This document covers how to set the proje
 
 ## Code of Conduct
 
-Everyone taking part in this project is expected to follow the [Code of Conduct](https://github.com/0skater0/.github/blob/main/CODE_OF_CONDUCT.md).
+Everyone taking part in this project is expected to follow the [Code of Conduct](https://github.com/0skater0/.github/blob/master/CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
@@ -233,7 +233,7 @@ your change in Firefox and Chrome.
 
 ## Pull requests
 
-1. Fork the repo and create a branch from `main`.
+1. Fork the repo and create a branch from `master`.
 2. Make your change. `npm test` and `npm run lint` must pass.
 3. Add user-visible changes to `CHANGELOG.md` under `## [Unreleased]`. Selector changes come with an updated fixture.
 4. Open the PR and fill in the template. Describe *what* changed and *why*, and reference any related issue.
@@ -255,7 +255,7 @@ For maintainers.
 1. Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version`).
 2. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new heading
    `## [x.y.z] - YYYY-MM-DD`.
-3. Merge to `main`.
+3. Merge to `master`.
 4. Tag the merge commit `vx.y.z` and push the tag. The release workflow runs
    the tests, builds both zips, creates a GitHub release with the changelog
    section as notes and, if the store secrets are set, submits the version to
